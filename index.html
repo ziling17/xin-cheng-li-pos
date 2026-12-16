@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xin Cheng Li POS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- Basics -->
+<script src="js/core/helpers.js"></script>
+<script src="js/core/state.js"></script>
+
+<!-- Security: RBAC + Clark-Wilson -->
+<script src="js/security/rbac.js"></script>
+<script src="js/security/access.js"></script>
+<script src="js/security/audit-log.js"></script>
+<script src="js/security/auth.js"></script>
+
+<!-- Data -->
+<script src="js/data/store.js"></script>
+<script src="js/data/pricing.js"></script>
+<script src="js/data/seed.js"></script>
+<script src="js/data/history.js"></script>
+<script src="js/data/export.js"></script>
+
+<!-- Shared layout and popups -->
+<script src="js/ui/layout.js"></script>
+<script src="js/ui/modals.js"></script>
+
+<!-- Pages -->
+<script src="js/pages/login.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/record-sale.js"></script>
+<script src="js/pages/todays-sales.js"></script>
+<script src="js/pages/my-requests.js"></script>
+<script src="js/pages/approvals.js"></script>
+<script src="js/pages/activity-log.js"></script>
+<script src="js/pages/staff.js"></script>
+<script src="js/pages/items.js"></script>
+<script src="js/pages/sales-history.js"></script>
+
+<!-- App: routing, actions, start (must be last) -->
+<script src="js/app/router.js"></script>
+<script src="js/app/actions.js"></script>
+<script src="js/app/start.js"></script>
+</body>
+</html>
