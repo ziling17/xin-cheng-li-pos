@@ -80,6 +80,6 @@ async function seed() {
   L(at(14, 12), 'Mei Ling', 'staff', 'Requested to cancel sale #103 · Entered twice');
   L(at(14, 28), 'Mr. Tie', 'owner', 'Signed in');
   L(at(14, 30), 'Mr. Tie', 'owner', 'Added bundle prices · Orange 3 for RM 4.00, 6 for RM 7.50 · Fuji Apple 4 for RM 10.00 · Fragrant Pear 3 for RM 6.50, 5 for RM 10.00');
-  D = {v: 10, day: today(), users, items, sales, requests, log, locks: {}, lastBackup: at(14, 0), nextReq: 5};
+  D = {v: 11, day: today(), users, items, sales, requests, log, locks: {}, lastBackup: at(14, 0), nextReq: 5};
   save();
 }
