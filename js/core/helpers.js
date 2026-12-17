@@ -7,7 +7,17 @@ const rm = n => 'RM ' + (Math.round(n * 100) / 100).toLocaleString('en-MY', {min
 const tm = t => new Date(t).toLocaleTimeString('en-MY', {hour: 'numeric', minute: '2-digit'}).replace(/\s?([ap])\.?m\.?/i, (m, a) => ' ' + a.toUpperCase() + 'M');
 const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 const today = () => dayKey(Date.now());
-const at = (h, m, dayOff = 0) => { const d = new Date(); d.setDate(d.getDate() + dayOff); d.setHours(h, m, 0, 0); return d.getTime(); };
+/* Demo times. Today's demo events run 9:00 AM to 2:40 PM. If it is earlier than that now,
+   squeeze them into the time before now, so new sales always show at the top of the lists. */
+const at = (h, m, dayOff = 0) => {
+  const d = new Date(); d.setDate(d.getDate() + dayOff); d.setHours(h, m, 0, 0);
+  if (dayOff !== 0) return d.getTime();
+  const now = Date.now(), mid = new Date(now).setHours(0, 0, 0, 0), end = now - 3 * 60000;
+  if (mid + 885 * 60000 <= now) return d.getTime();
+  const span = Math.max(60000, Math.min(340 * 60000, end - mid));
+  const f = Math.min(1, Math.max(0, (h * 60 + m - 540) / 340));
+  return Math.round(end - span + f * span);
+};
 const pad3 = n => String(n).padStart(3, '0');
 const I = {
   tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
